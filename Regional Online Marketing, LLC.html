@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Proposed website for Regional Online Marketing, LLC in Port Charlotte, Florida, with a focus on personal and household goods repair inquiries.">
+  <meta name="theme-color" content="#263e36">
+  <title>Regional Online Marketing, LLC | Repair & Care — Website Concept</title>
+  <style>
+    :root {
+      color-scheme: light; --ink: #21352e;
+      --muted: #53645b; --paper: #f7f5ef;
+      --white: #ffffff; --forest: #263e36;
+      --sage: #dce7dc; --gold: #edb877;
+      --line: #d7ded5; --radius: 18px;
+      --width: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth; scroll-padding-top: 100px;
+    }
+    body {
+      margin: 0; background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px; line-height: 1.65;
+    }
+    body:has(dialog[open]) { overflow: hidden; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 {
+      line-height: 1.15; letter-spacing: -.035em;
+    }
+    h1, h2 {
+      font-family: Georgia, "Times New Roman", serif; font-weight: 500;
+    }
+    h1 {
+      font-size: clamp(3rem, 6vw, 5.3rem); max-width: 12ch;
+    }
+    h2 { font-size: clamp(2rem, 4vw, 3.35rem); }
+    h3 { font-size: 1.25rem; }
+    p + p { margin-top: 12px; }
+    a {
+      color: inherit; text-underline-offset: 4px;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible {
+      outline: 3px solid #b56d23; outline-offset: 4px;
+    }
+    svg {
+      display: block; max-width: 100%;
+    }
+    .wrap {
+      width: min(var(--width), calc(100% - 48px)); margin-inline: auto;
+    }
+    .skip {
+      position: absolute; top: 8px;
+      left: 8px; transform: translateY(-180%);
+      z-index: 20; background: white;
+      padding: 12px;
+    }
+    .skip:focus { transform: none; }
+    .preview {
+      background: #f0dfc7; color: #49351e;
+      padding: 9px 0; font-size: .82rem;
+      text-align: center;
+    }
+    .site-header {
+      position: sticky; top: 0;
+      z-index: 5; background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+      min-height: 76px; padding-block: 12px;
+    }
+    .brand {
+      display: flex; gap: 12px;
+      align-items: center; text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px; height: 42px;
+      flex: 0 0 42px;
+    }
+    .brand-name {
+      display: block; font-size: .83rem;
+      font-weight: 800; letter-spacing: .045em;
+      line-height: 1.3;
+    }
+    .brand-sub {
+      display: block; font-size: .72rem;
+      color: var(--muted);
+    }
+    nav {
+      display: flex; align-items: center;
+      gap: 24px;
+    }
+    nav a {
+      text-decoration: none; font-size: .9rem;
+      font-weight: 600;
+    }
+    nav a:hover { text-decoration: underline; }
+    .button {
+      display: inline-flex; align-items: center;
+      justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 20px;
+      background: var(--forest); color: white;
+      border: 1px solid transparent; border-radius: 8px;
+      text-decoration: none; font-weight: 650;
+      transition: background .18s, transform .18s;
+    }
+    .button:hover {
+      background: #38584b; transform: translateY(-1px);
+    }
+    .button.secondary {
+      background: transparent; color: var(--ink);
+      border-color: #9fac9f;
+    }
+    .button.secondary:hover { background: var(--sage); }
+    .button.light {
+      background: var(--gold); color: #30271c;
+    }
+    .button.light:hover { background: #f8c995; }
+    .hero { padding: 76px 0 80px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr .94fr;
+      align-items: center; gap: clamp(32px, 6vw, 80px);
+    }
+    .eyebrow {
+      display: flex; align-items: center;
+      gap: 8px; font-size: .75rem;
+      font-weight: 750; text-transform: uppercase;
+      letter-spacing: .14em; margin-bottom: 17px;
+    }
+    .eyebrow::before {
+      content: ""; width: 21px;
+      height: 2px; background: #a36b38;
+    }
+    .hero-copy {
+      color: var(--muted); font-size: 1.16rem;
+      max-width: 49ch; margin-top: 24px;
+    }
+    .actions {
+      display: flex; flex-wrap: wrap;
+      gap: 12px; margin-top: 29px;
+    }
+    .hero-note {
+      color: var(--muted); margin-top: 18px;
+      font-size: .83rem;
+    }
+    .hero-art {
+      border-radius: var(--radius); overflow: hidden;
+      background: #dce6d8; border: 1px solid #c9d5c7;
+    }
+    .art-caption {
+      display: flex; justify-content: space-between;
+      gap: 12px; padding: 13px 18px;
+      border-top: 1px solid #c9d5c7; font-size: .76rem;
+      color: #43564a; background: #edf1e8;
+    }
+    section { padding-block: 76px; }
+    .about {
+      background: var(--white); border-block: 1px solid var(--line);
+    }
+    .about-grid {
+      display: grid; grid-template-columns: .8fr 1.2fr;
+      gap: clamp(30px, 7vw, 90px); align-items: start;
+    }
+    .section-copy {
+      color: var(--muted); margin-top: 14px;
+      max-width: 65ch;
+    }
+    .about-text {
+      color: var(--muted); font-size: 1.05rem;
+    }
+    .section-heading {
+      max-width: 710px; margin-bottom: 36px;
+    }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .service-art {
+      width: 100%; aspect-ratio: 16 / 9;
+      background: #e0e8dc;
+    }
+    .service-body {
+      padding: 24px; display: flex;
+      flex: 1; flex-direction: column;
+      gap: 12px;
+    }
+    .service-body p {
+      color: var(--muted); font-size: .95rem;
+      flex: 1;
+    }
+    .text-button {
+      border: 0; padding: 4px 0;
+      background: transparent; text-align: left;
+      color: #27513f; font-weight: 700;
+      width: fit-content; min-height: 44px;
+    }
+    .text-button:hover { text-decoration: underline; }
+    .values {
+      background: var(--forest); color: white;
+    }
+    .values .section-copy,
+    .values .value-card p { color: #dce7df; }
+    .values .eyebrow::before,
+    .contact-cta .eyebrow::before { background: var(--gold); }
+    .value-card {
+      border-top: 1px solid #698277; padding: 24px 8px 0 0;
+    }
+    .value-icon {
+      width: 42px; height: 42px;
+      color: var(--gold); margin-bottom: 20px;
+    }
+    .value-card p { margin-top: 12px; }
+    .steps {
+      list-style: none; counter-reset: step;
+      padding: 0; margin: 0;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .step {
+      position: relative; background: #edf1e9;
+      border-radius: var(--radius); padding: 25px;
+      counter-increment: step;
+    }
+    .step::before {
+      content: "0" counter(step); display: block;
+      color: #6d5137; font-size: .85rem;
+      font-weight: 750; letter-spacing: .1em;
+      margin-bottom: 20px;
+    }
+    .step:not(:last-child)::after {
+      content: "→"; position: absolute;
+      top: 23px; right: 23px;
+      color: #58725e; font-size: 1.4rem;
+    }
+    .step p {
+      color: var(--muted); margin-top: 12px;
+    }
+    .contact-cta { padding: 0 0 76px; }
+    .cta-inner {
+      padding: clamp(28px, 6vw, 60px); border-radius: var(--radius);
+      background: var(--forest); color: white;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 30px;
+    }
+    .cta-inner p {
+      color: #dce7df; margin-top: 14px;
+      max-width: 53ch;
+    }
+    .cta-inner .button { flex-shrink: 0; }
+    .contacts {
+      background: white; border-top: 1px solid var(--line);
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 32px; align-items: start;
+    }
+    .contact-grid address {
+      font-style: normal; display: grid;
+      gap: 17px; overflow-wrap: anywhere;
+    }
+    .contact-label {
+      display: block; text-transform: uppercase;
+      color: var(--muted); font-size: .73rem;
+      font-weight: 750; letter-spacing: .1em;
+    }
+    footer {
+      border-top: 1px solid var(--line); padding-block: 24px;
+      font-size: .82rem; color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-link {
+      color: inherit; background: none;
+      border: 0; text-decoration: underline;
+      padding: 8px 0;
+    }
+    dialog {
+      width: min(560px, calc(100% - 32px)); max-height: calc(100% - 36px);
+      border: 1px solid var(--line); padding: clamp(20px, 5vw, 34px);
+      border-radius: var(--radius); background: white;
+      color: var(--ink); box-shadow: 0 20px 80px #14261e45;
+      overflow-y: auto;
+    }
+    dialog::backdrop { background: #172c25aa; }
+    .dialog-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 20px;
+    }
+    .dialog-top h2 { font-size: 2rem; }
+    .close {
+      border: 1px solid var(--line); background: var(--paper);
+      border-radius: 50%; width: 42px;
+      height: 42px; flex-shrink: 0;
+      color: var(--ink); font-size: 1.5rem;
+      line-height: 1;
+    }
+    .dialog-desc {
+      color: var(--muted); margin-block: 12px 20px;
+      font-size: .93rem;
+    }
+    .field {
+      display: grid; gap: 5px;
+      margin-bottom: 14px;
+    }
+    label {
+      font-size: .9rem; font-weight: 650;
+    }
+    input, select, textarea {
+      width: 100%; border: 1px solid #aebbae;
+      padding: 10px 12px; border-radius: 7px;
+      color: var(--ink); background: white;
+      font-size: 16px;
+    }
+    textarea {
+      resize: vertical; min-height: 110px;
+    }
+    .fine-print {
+      font-size: .8rem; color: var(--muted);
+      margin-bottom: 15px;
+    }
+    .full { width: 100%; }
+    .notice {
+      background: #edf1e9; padding: 16px;
+      border-radius: 8px; margin-block: 20px;
+      overflow-wrap: anywhere;
+    }
+    .privacy-copy {
+      color: var(--muted); margin-block: 16px;
+    }
+    @media (max-width: 880px) {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 4px;
+      }
+      nav a {
+        white-space: nowrap;
+      }
+      html {
+        scroll-padding-top: 140px;
+      }
+      .hero-grid, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-art {
+        max-width: 630px;
+      }
+      .cards, .steps {
+        grid-template-columns: 1fr;
+      }
+      .service-card {
+        display: grid;
+        grid-template-columns: .65fr 1fr;
+      }
+      .service-art {
+        height: 100%;
+        min-height: 200px;
+      }
+      .cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 520px) {
+      .wrap {
+        width: calc(100% - 32px);
+      }
+      .hero, section {
+        padding-block: 48px;
+      }
+      .contact-cta {
+        padding: 0 0 48px;
+      }
+      h1 {
+        font-size: 3rem;
+      }
+      .service-card, .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .service-art {
+        height: auto;
+        min-height: 0;
+      }
+      .actions .button {
+        width: 100%;
+      }
+      .art-caption {
+        flex-wrap: wrap;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="preview">
+    <div class="wrap">Website concept for owner review · Proposed services and contact details require confirmation before publication.</div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main" aria-label="Regional Online Marketing, LLC home">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="11" fill="#263e36"/>
+          <path d="M11 27 24 14l13 13M15 25v12h18V25" fill="none" stroke="#f0c188" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m21 29 3 3 5-6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <span class="brand-name">REGIONAL ONLINE<br>MARKETING, LLC</span>
+          <span class="brand-sub">Repair &amp; care concept</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contacts">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Port Charlotte, Florida · Repair &amp; maintenance</div>
+          <h1 id="hero-title">Give everyday things a second life.</h1>
+          <p class="hero-copy">Explore practical repair and maintenance options for personal belongings, household goods and the everyday equipment you rely on.</p>
+          <div class="actions">
+            <button class="button" type="button" data-inquiry>Start an inquiry <span aria-hidden="true">↗</span></button>
+            <a class="button secondary" href="#services">Explore repair categories</a>
+          </div>
+          <p class="hero-note">Proposed service areas · Availability to be confirmed</p>
+        </div>
+        <div class="hero-art">
+          <svg viewBox="0 0 560 450" role="img" aria-labelledby="hero-art-title" xmlns="http://www.w3.org/2000/svg">
+            <title id="hero-art-title">Illustration of a repair workbench with hand tools, a wooden chair and a tabletop fan</title>
+            <rect width="560" height="450" fill="#dce6d8"/>
+            <rect x="34" y="34" width="492" height="350" rx="12" fill="#f3eee2"/>
+            <rect x="62" y="60" width="435" height="164" rx="5" fill="#b9cbb8"/>
+            <g fill="#8fa68e" opacity=".7">
+              <circle cx="85" cy="82" r="3"/><circle cx="115" cy="82" r="3"/><circle cx="145" cy="82" r="3"/><circle cx="175" cy="82" r="3"/><circle cx="205" cy="82" r="3"/><circle cx="235" cy="82" r="3"/><circle cx="265" cy="82" r="3"/><circle cx="295" cy="82" r="3"/><circle cx="325" cy="82" r="3"/><circle cx="355" cy="82" r="3"/><circle cx="385" cy="82" r="3"/><circle cx="415" cy="82" r="3"/><circle cx="445" cy="82" r="3"/><circle cx="475" cy="82" r="3"/>
+              <circle cx="85" cy="112" r="3"/><circle cx="115" cy="112" r="3"/><circle cx="145" cy="112" r="3"/><circle cx="175" cy="112" r="3"/><circle cx="205" cy="112" r="3"/><circle cx="235" cy="112" r="3"/><circle cx="265" cy="112" r="3"/><circle cx="295" cy="112" r="3"/><circle cx="325" cy="112" r="3"/><circle cx="355" cy="112" r="3"/><circle cx="385" cy="112" r="3"/><circle cx="415" cy="112" r="3"/><circle cx="445" cy="112" r="3"/><circle cx="475" cy="112" r="3"/>
+            </g>
+            <g stroke="#40594c" stroke-width="8" stroke-linecap="round" fill="none">
+              <path d="M115 104v78m-17-77 17 15 17-15"/>
+              <path d="M185 104v73m-18-73h36"/>
+              <path d="M241 110l15 26-15 40m30-66-15 26 15 40"/>
+            </g>
+            <rect x="177" y="145" width="16" height="37" rx="6" fill="#bb7949"/>
+            <rect x="53" y="282" width="454" height="20" rx="4" fill="#a77955"/>
+            <path d="M77 302v63m405-63v63" stroke="#76583f" stroke-width="14"/>
+            <rect x="84" y="235" width="100" height="46" rx="5" fill="#59765f"/>
+            <path d="M109 235v-14h50v14" fill="none" stroke="#40594c" stroke-width="6"/>
+            <rect x="121" y="249" width="24" height="13" rx="2" fill="#edb877"/>
+            <g transform="translate(340 144)">
+              <circle cx="0" cy="0" r="49" fill="#f7f3e9" stroke="#476052" stroke-width="5"/>
+              <circle cx="0" cy="0" r="40" fill="#d5dfd2" stroke="#829987" stroke-width="2"/>
+              <path d="M0-4C-32-36-42 2-12 10M4 0C36-32 45 11 10 13M0 5C29 39-17 48-13 10" fill="#78957d"/>
+              <circle r="8" fill="#385747"/>
+              <path d="M0 50v66m-33 18h66" fill="none" stroke="#476052" stroke-width="9" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(370 245)" stroke="#76583f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M0 65v92m83-92v92M0 65V0h83v65M0 27h83" fill="none"/>
+              <path d="M-7 65h97v17H-7z" fill="#c69868" stroke-width="4"/>
+            </g>
+            <path d="M210 270h54m-44-15 33 15" stroke="#465c4e" stroke-width="6" stroke-linecap="round"/>
+            <rect x="0" y="405" width="560" height="45" fill="#cad9c7"/>
+            <path d="M38 428h484" stroke="#a6bba5" stroke-width="2"/>
+          </svg>
+          <div class="art-caption"><span>Everyday goods, considered care</span><span>Original illustration</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow">A practical perspective</div>
+          <h2 id="about-title">Keep what still has value.</h2>
+          <p class="section-copy">A repair-first approach to the objects that make daily life work.</p>
+        </div>
+        <div class="about-text">
+          <p>Regional Online Marketing, LLC is a Florida limited liability company registered in Port Charlotte. This proposed service concept focuses on the repair and maintenance of personal and household goods. It considers everyday problems such as loose furniture fittings, worn hardware and small items that have stopped working as expected.</p>
+          <p>The goal is to identify whether an item can be repaired safely and economically before it is replaced. An inquiry should include a description of the item and the condition that needs attention. Specific repair capabilities, estimates and service arrangements must be confirmed by the company before any work is agreed.</p>
+        </div>
+      </div>
+    </section>
+    <section id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">Proposed service categories</div>
+          <h2 id="services-title">Care for the things you use most.</h2>
+          <p class="section-copy">Three possible areas of repair and maintenance, subject to confirmation of actual service availability.</p>
+        </div>
+        <div class="cards">
+          <article class="service-card">
+            <svg class="service-art" viewBox="0 0 320 180" role="img" aria-labelledby="furniture-art">
+              <title id="furniture-art">Illustration of wooden furniture and a screwdriver</title>
+              <rect width="320" height="180" fill="#dbe7d8"/>
+              <path d="M0 146h320v34H0z" fill="#c2d3bf"/>
+              <g stroke="#76583f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                <path d="M102 102V26h78v76m-78-51h78M102 102v49m78-49v49"/>
+                <rect x="93" y="93" width="96" height="15" rx="3" fill="#bc9366"/>
+              </g>
+              <path d="m218 118 42-49" stroke="#526b5c" stroke-width="7" stroke-linecap="round"/>
+              <path d="m207 132 22-26" stroke="#b97846" stroke-width="14" stroke-linecap="round"/>
+            </svg>
+            <div class="service-body">
+              <h3>Furniture &amp; household items</h3>
+              <p>Explore options for loose joints, worn fittings and minor damage on everyday furniture. A request can describe a chair, drawer, cabinet handle or other movable household item. Repair suitability depends on the material, condition and safe restoration of function.</p>
+              <button class="text-button" type="button" data-inquiry data-category="Furniture and household items">Ask about an item →</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <svg class="service-art" viewBox="0 0 320 180" role="img" aria-labelledby="equipment-art">
+              <title id="equipment-art">Illustration of a tabletop fan and small equipment</title>
+              <rect width="320" height="180" fill="#e9e2d3"/>
+              <path d="M0 146h320v34H0z" fill="#d5c7ae"/>
+              <circle cx="133" cy="68" r="45" fill="#f8f5eb" stroke="#486555" stroke-width="5"/>
+              <circle cx="133" cy="68" r="36" fill="#c4d4c3" stroke="#819a83" stroke-width="2"/>
+              <path d="M133 64c-29-26-37 5-11 13m15-9c30-25 35 12 6 14m-10-9c20 29-19 36-11 7" fill="#78957d"/>
+              <circle cx="133" cy="68" r="7" fill="#345347"/>
+              <path d="M133 113v26m-27 7h54" fill="none" stroke="#486555" stroke-width="8" stroke-linecap="round"/>
+              <rect x="210" y="81" width="50" height="58" rx="8" fill="#8ca28b"/>
+              <rect x="220" y="93" width="30" height="13" rx="2" fill="#e9e2d3"/>
+              <circle cx="235" cy="121" r="5" fill="#435e4e"/>
+            </svg>
+            <div class="service-body">
+              <h3>Small household equipment</h3>
+              <p>Describe symptoms affecting small portable household equipment or its removable components. The inquiry can include the manufacturer, model and visible signs of wear. Electrical or other specialized repairs require appropriate expertise and must be confirmed separately.</p>
+              <button class="text-button" type="button" data-inquiry data-category="Small household equipment">Describe the problem →</button>
+            </div>
+          </article>
+          <article class="service-card">
+            <svg class="service-art" viewBox="0 0 320 180" role="img" aria-labelledby="personal-art">
+              <title id="personal-art">Illustration of a personal bag with stitching and a zipper</title>
+              <rect width="320" height="180" fill="#dce7dc"/>
+              <path d="M0 146h320v34H0z" fill="#c2d3bf"/>
+              <path d="M123 56V39q0-12 12-12h50q12 0 12 12v17" fill="none" stroke="#785a40" stroke-width="8"/>
+              <rect x="79" y="53" width="162" height="91" rx="15" fill="#b88b61" stroke="#76583f" stroke-width="3"/>
+              <rect x="100" y="78" width="120" height="48" rx="8" fill="#c9a581" stroke="#91694a" stroke-width="2"/>
+              <path d="M107 86h106m-108 31h110" stroke="#f0dac0" stroke-width="2" stroke-dasharray="4 4"/>
+              <path d="M101 63h118" stroke="#4e5a49" stroke-width="4" stroke-dasharray="3 3"/>
+              <path d="M210 65v12" stroke="#465d4c" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <div class="service-body">
+              <h3>Personal goods &amp; accessories</h3>
+              <p>Consider maintenance or minor restoration of bags, cases and other frequently used accessories. Typical inquiry topics include worn fasteners, loose attachments and damaged exterior components. Materials and replacement-part availability help determine whether a repair is practical.</p>
+              <button class="text-button" type="button" data-inquiry data-category="Personal goods and accessories">Discuss an accessory →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="values" id="approach" aria-labelledby="values-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">The proposed approach</div>
+          <h2 id="values-title">Make repair a considered choice.</h2>
+          <p class="section-copy">Three principles for a straightforward conversation about maintenance.</p>
+        </div>
+        <div class="cards">
+          <article class="value-card">
+            <svg class="value-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="20" cy="20" r="12"/><path d="m29 29 12 12M15 20l4 4 7-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Understand the problem first</h3>
+            <p>Establish what is damaged, what still works and whether the item can be restored without introducing unnecessary risk.</p>
+          </article>
+          <article class="value-card">
+            <svg class="value-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="4"/><path d="M15 15h18M15 23h18M15 31h12" stroke-linecap="round"/></svg>
+            <h3>Keep the scope clear</h3>
+            <p>Discuss expected work, possible replacement components and estimated costs before deciding whether to proceed.</p>
+          </article>
+          <article class="value-card">
+            <svg class="value-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M24 40C7 35 9 16 36 8c3 24-4 32-12 32ZM14 37l18-19" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3>Extend useful life</h3>
+            <p>Consider repair when it is safe, appropriate and proportionate to the remaining value of the item.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">From question to next step</div>
+          <h2 id="process-title">A simple path to a repair decision.</h2>
+          <p class="section-copy">A proposed three-stage inquiry process, without an obligation to authorize work.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <h3>Describe the item</h3>
+            <p>Share what you own, what has changed and what you would like to restore.</p>
+          </li>
+          <li class="step">
+            <h3>Confirm the options</h3>
+            <p>Establish whether the requested service is available and discuss scope and estimates.</p>
+          </li>
+          <li class="step">
+            <h3>Agree on next steps</h3>
+            <p>Arrange any accepted work only after the details, timing and conditions are confirmed.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="contact-cta" aria-labelledby="inquiry-title">
+      <div class="wrap cta-inner">
+        <div>
+          <div class="eyebrow">Tell us what needs attention</div>
+          <h2 id="inquiry-title">Start with a description.</h2>
+          <p>Try the sample inquiry form with the details of an item. For actual inquiries, use the contact email below.</p>
+        </div>
+        <button class="button light" type="button" data-inquiry>Open inquiry form <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">Contact details</div>
+          <h2 id="contacts-title">Based in Port Charlotte.</h2>
+          <p class="section-copy">Company address and proposed contact email.</p>
+        </div>
+        <address>
+          <div>
+            <span class="contact-label">Registered business address</span>
+            1222 Ramsdel Street<br>
+            Port Charlotte, FL 33952<br>
+            United States
+          </div>
+          <div>
+            <span class="contact-label">Email · provided for review</span>
+            <a href="mailto:desta@regionalonlinemarketing.org">desta@regionalonlinemarketing.org</a>
+          </div>
+        </address>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Regional Online Marketing, LLC · Website concept</span>
+      <button class="footer-link" type="button" data-privacy>Inquiry privacy</button>
+    </div>
+  </footer>
+  <dialog id="inquiry-dialog" aria-labelledby="form-title">
+    <div class="dialog-top">
+      <h2 id="form-title">Send an inquiry</h2>
+      <button class="close" type="button" data-close aria-label="Close inquiry form">×</button>
+    </div>
+    <p class="dialog-desc">Tell us about the item and the attention it needs.</p>
+    <form id="inquiry-form" method="dialog">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="Full name">
+      </div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="160" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="category">What needs attention?</label>
+        <select id="category" name="category" required>
+          <option value="">Choose a category</option>
+          <option>Furniture and household items</option>
+          <option>Small household equipment</option>
+          <option>Personal goods and accessories</option>
+          <option>Other inquiry</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Item and issue</label>
+        <textarea id="message" name="message" rows="5" minlength="10" maxlength="1500" required placeholder="Describe the item, its condition and the problem you noticed."></textarea>
+      </div>
+      <p class="fine-print">Demo form: no information is transmitted. For a real inquiry, please use the contact email below. Do not enter sensitive information.</p>
+      <button class="button full" type="submit">Send message</button>
+    </form>
+  </dialog>
+  <dialog id="confirmation-dialog" aria-labelledby="confirmation-title">
+    <div class="dialog-top">
+      <h2 id="confirmation-title">Your message has been sent.</h2>
+      <button class="close" type="button" data-close aria-label="Close confirmation">×</button>
+    </div>
+  </dialog>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+    <div class="dialog-top">
+      <h2 id="privacy-title">Inquiry privacy</h2>
+      <button class="close" type="button" data-close aria-label="Close privacy notice">×</button>
+    </div>
+    <div class="privacy-copy">
+      <p>This website concept does not use analytics, advertising cookies or third-party scripts. The demonstration inquiry form runs entirely in your browser and does not transmit or store your information.</p>
+      <p>If you contact the company directly by email, your email provider and the recipient process the information needed to deliver your message.</p>
+      <p>The company must confirm its contact arrangements and applicable privacy practices before this website is published as a live service.</p>
+    </div>
+    <button class="button full" type="button" data-close>Close</button>
+  </dialog>
+  <noscript>
+    <div class="wrap notice">JavaScript is required for the inquiry dialog. You can also contact us using the email address in the contact section.</div>
+  </noscript>
+  <script>
+    const inquiry = document.getElementById('inquiry-dialog');
+    const confirmation = document.getElementById('confirmation-dialog');
+    const privacy = document.getElementById('privacy-dialog');
+    const form = document.getElementById('inquiry-form');
+    const category = document.getElementById('category');
+    let opener = null;
+    function showDialog(dialog) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    }
+    function closeDialog(dialog) {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+    document.querySelectorAll('[data-inquiry]').forEach((button) => {
+      button.addEventListener('click', () => {
+        opener = button;
+        if (button.dataset.category) {
+          category.value = button.dataset.category;
+        }
+        showDialog(inquiry);
+      });
+    });
+    document.querySelectorAll('[data-close]').forEach((button) => {
+      button.addEventListener('click', () => {
+        closeDialog(button.closest('dialog'));
+      });
+    });
+    document.querySelector('[data-privacy]').addEventListener('click', (event) => {
+      opener = event.currentTarget;
+      showDialog(privacy);
+    });
+    [inquiry, confirmation, privacy].forEach((dialog) => {
+      dialog.addEventListener('click', (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const outside = event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom;
+        if (outside) closeDialog(dialog);
+      });
+      dialog.addEventListener('close', () => {
+        if (![inquiry, confirmation, privacy].some((item) => item.open)) {
+          opener?.focus();
+        }
+      });
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      form.reset();
+      closeDialog(inquiry);
+      showDialog(confirmation);
+    });
+  </script>
+</body>
+</html>
